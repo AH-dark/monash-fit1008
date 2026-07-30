@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C++: debug active file",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/bin/${fileBasenameNoExtension}",
+      "args": [],
+      "cwd": "${fileDirname}",
+      "terminal": "integrated",
+      "preLaunchTask": "C++: build active file"
+    },
+    {
+      "name": "C++: debug active file (sanitizers)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/bin/${fileBasenameNoExtension}-asan",
+      "args": [],
+      "cwd": "${fileDirname}",
+      "terminal": "integrated",
+      "env": {
+        "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1"
+      },
+      "preLaunchTask": "C++: build active file (sanitizers)"
+    }
+  ]
+}

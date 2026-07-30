@@ -1,0 +1,29 @@
+# Pandoc defaults for Markdown -> PDF export (typst engine).
+# Used by the "Markdown: export PDF" task in .vscode/tasks.json.
+# include-in-header resolves against the working directory, not this file,
+# so the task pins cwd to the workspace root.
+
+from: markdown
+pdf-engine: typst
+
+toc: true
+toc-depth: 2
+
+# Pandoc only emits fixed percentage column widths when a table's source line
+# exceeds this width; a high value lets typst size columns from actual content.
+columns: 200
+
+include-in-header:
+  - .pandoc/style.typ
+
+variables:
+  papersize: a4
+  margin:
+    x: 2cm
+    y: 2cm
+  fontsize: 10pt
+  codefont: Menlo
+  # No leading '#': the template interpolates this into typst content, where
+  # '#' would start a code expression and fail to compile.
+  linkcolor: 1a4f8a
+  page-numbering: "1"

@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "C++: build and run active file",
+      "command": "mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O0 -Wall -Wextra -fcolor-diagnostics '${file}' -o 'bin/${fileBasenameNoExtension}' && printf '\\n\\033[2m--- run ---\\033[0m\\n' && './bin/${fileBasenameNoExtension}'",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Compile the active C++ file and run it, with stdin available"
+    },
+    {
+      "type": "shell",
+      "label": "C++: build active file",
+      "command": "mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O0 -Wall -Wextra -fcolor-diagnostics '${file}' -o 'bin/${fileBasenameNoExtension}'",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "detail": "Compile only; used as the pre-launch step for debugging"
+    },
+    {
+      "type": "shell",
+      "label": "C++: build and run active file (sanitizers)",
+      "command": "mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O1 -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer -fcolor-diagnostics '${file}' -o 'bin/${fileBasenameNoExtension}-asan' && printf '\\n\\033[2m--- run (sanitizers) ---\\033[0m\\n' && ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 './bin/${fileBasenameNoExtension}-asan'",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Compile with AddressSanitizer/UBSan and run, reporting memory and UB errors"
+    },
+    {
+      "type": "shell",
+      "label": "C++: build active file (sanitizers)",
+      "command": "mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O1 -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer -fcolor-diagnostics '${file}' -o 'bin/${fileBasenameNoExtension}-asan'",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "detail": "Compile with sanitizers only; pre-launch step for the sanitizer debug config"
+    },
+    {
+      "type": "shell",
+      "label": "Markdown: export PDF",
+      "command": "pandoc '${file}' --defaults=.pandoc/pdf.yaml -o '${fileDirname}/${fileBasenameNoExtension}.pdf' && printf '\\033[2mwrote\\033[0m %s\\n' '${fileDirname}/${fileBasenameNoExtension}.pdf'",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "Render the active Markdown file to PDF via pandoc + typst"
+    },
+    {
+      "type": "shell",
+      "label": "Markdown: export PDF and preview",
+      "command": "pandoc '${file}' --defaults=.pandoc/pdf.yaml -o '${fileDirname}/${fileBasenameNoExtension}.pdf' && open '${fileDirname}/${fileBasenameNoExtension}.pdf'",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "Render the active Markdown file to PDF and open it"
+    }
+  ]
+}
