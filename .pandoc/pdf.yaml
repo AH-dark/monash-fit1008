@@ -6,7 +6,7 @@
 from: markdown
 pdf-engine: typst
 
-toc: true
+toc: false
 toc-depth: 2
 
 # Pandoc only emits fixed percentage column widths when a table's source line
@@ -22,6 +22,7 @@ variables:
     x: 2cm
     y: 2cm
   fontsize: 10pt
+  mainfont: Helvetica Neue
   codefont: Menlo
   # No leading '#': the template interpolates this into typst content, where
   # '#' would start a code expression and fail to compile.
