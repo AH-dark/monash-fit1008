@@ -1,6 +1,16 @@
 #include <iostream>
 #include <vector>
 
+bool is_strictly_ascending(const std::vector<double> &values) {
+  for (std::size_t i = 1, len = values.size(); i < len; i++) {
+    if (values[i] <= values[i - 1]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 int main() {
   int n = 0;
   if (!(std::cin >> n) || n < 0) {
@@ -12,13 +22,7 @@ int main() {
     std::cin >> value;
   }
 
-  bool isStrictlyAscending = true;
-  for (std::size_t i = 1, len = values.size(); i < len; i++) {
-    if (values[i] <= values[i - 1]) {
-      isStrictlyAscending = false;
-      break;
-    }
-  }
+  bool isStrictlyAscending = is_strictly_ascending(values);
 
   std::cout << (isStrictlyAscending ? "YES" : "NO") << '\n';
   return 0;
