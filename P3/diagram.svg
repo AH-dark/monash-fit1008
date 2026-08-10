@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+  <title>PointingLinkedArrays memory after 936 appends</title>
+  <desc>First points to Node 1. Nodes 1 to 9 are full. Node 10 has 36 filled places, 64 empty places, and a null next pointer. Last points to Node 10.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #172033; text-anchor: middle; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 600; }
+      .detail { font-size: 19px; }
+      .box { stroke-width: 2; rx: 5; }
+      .pointer { fill: #dbeafe; stroke: #2563eb; }
+      .full { fill: #dcfce7; stroke: #15803d; }
+      .partial { fill: #fef3c7; stroke: #b45309; }
+      .link { fill: none; stroke: #334155; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="box pointer" x="20" y="15" width="1460" height="100"/>
+  <text class="heading" x="750" y="57">PointingLinkedArrays</text>
+  <text class="label" x="750" y="90">size = 936</text>
+
+  <rect class="box pointer" x="20" y="145" width="200" height="110"/>
+  <text class="label" x="120" y="208">first</text>
+
+  <rect class="box full" x="270" y="145" width="200" height="110"/>
+  <text class="label" x="370" y="181">Node 1</text>
+  <text class="detail" x="370" y="210">values[100]</text>
+  <text class="detail" x="370" y="237">100 filled</text>
+
+  <rect class="box full" x="520" y="145" width="200" height="110"/>
+  <text class="label" x="620" y="181">Node 2</text>
+  <text class="detail" x="620" y="210">values[100]</text>
+  <text class="detail" x="620" y="237">100 filled</text>
+
+  <rect class="box full" x="770" y="145" width="200" height="110"/>
+  <text class="label" x="870" y="181">Node 3</text>
+  <text class="detail" x="870" y="210">values[100]</text>
+  <text class="detail" x="870" y="237">100 filled</text>
+
+  <rect class="box full" x="1020" y="145" width="200" height="110"/>
+  <text class="label" x="1120" y="181">Node 4</text>
+  <text class="detail" x="1120" y="210">values[100]</text>
+  <text class="detail" x="1120" y="237">100 filled</text>
+
+  <rect class="box full" x="1270" y="145" width="200" height="110"/>
+  <text class="label" x="1370" y="181">Node 5</text>
+  <text class="detail" x="1370" y="210">values[100]</text>
+  <text class="detail" x="1370" y="237">100 filled</text>
+
+  <rect class="box pointer" x="20" y="365" width="200" height="110"/>
+  <text class="label" x="120" y="428">last</text>
+
+  <rect class="box partial" x="270" y="350" width="200" height="140"/>
+  <text class="label" x="370" y="382">Node 10</text>
+  <text class="detail" x="370" y="410">values[100]</text>
+  <text class="detail" x="370" y="438">36 filled / 64 empty</text>
+  <text class="detail" x="370" y="466">next = nullptr</text>
+
+  <rect class="box full" x="520" y="365" width="200" height="110"/>
+  <text class="label" x="620" y="401">Node 9</text>
+  <text class="detail" x="620" y="430">values[100]</text>
+  <text class="detail" x="620" y="457">100 filled</text>
+
+  <rect class="box full" x="770" y="365" width="200" height="110"/>
+  <text class="label" x="870" y="401">Node 8</text>
+  <text class="detail" x="870" y="430">values[100]</text>
+  <text class="detail" x="870" y="457">100 filled</text>
+
+  <rect class="box full" x="1020" y="365" width="200" height="110"/>
+  <text class="label" x="1120" y="401">Node 7</text>
+  <text class="detail" x="1120" y="430">values[100]</text>
+  <text class="detail" x="1120" y="457">100 filled</text>
+
+  <rect class="box full" x="1270" y="365" width="200" height="110"/>
+  <text class="label" x="1370" y="401">Node 6</text>
+  <text class="detail" x="1370" y="430">values[100]</text>
+  <text class="detail" x="1370" y="457">100 filled</text>
+
+  <path class="link" d="M 220 200 L 270 200"/>
+  <path class="link" d="M 470 200 L 520 200"/>
+  <path class="link" d="M 720 200 L 770 200"/>
+  <path class="link" d="M 970 200 L 1020 200"/>
+  <path class="link" d="M 1220 200 L 1270 200"/>
+  <path class="link" d="M 1370 255 L 1370 365"/>
+  <path class="link" d="M 1270 420 L 1220 420"/>
+  <path class="link" d="M 1020 420 L 970 420"/>
+  <path class="link" d="M 770 420 L 720 420"/>
+  <path class="link" d="M 520 420 L 470 420"/>
+  <path class="link" d="M 220 420 L 270 420"/>
+</svg>
