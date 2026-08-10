@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "C++: debug active file",
-      "type": "lldb",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${fileDirname}/bin/${fileBasenameNoExtension}",
       "args": [],
@@ -13,7 +13,7 @@
     },
     {
       "name": "C++: debug active file (sanitizers)",
-      "type": "lldb",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${fileDirname}/bin/${fileBasenameNoExtension}-asan",
       "args": [],
