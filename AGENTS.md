@@ -1,0 +1,63 @@
+# AGENTS.md
+
+Monash **FIT1008** coursework. One directory per assignment (`P0/`, `P1/`, `P2/`, …), each self-contained. There is no build system, no test framework, no package manager, and no CI — everything is driven by the commands below and by `.vscode/tasks.json`.
+
+## Deliverables per assignment
+
+| File | Role |
+| --- | --- |
+| `<name>.cpp` | Single standalone C++17 file, compiled on its own (no linking across files) |
+| `report.md` | **Source of truth** for the report |
+| `report.pdf` | Generated artifact — regenerate, never hand-edit |
+| `screenshots/` | Only used by `P1` (compile/run evidence embedded in the report) |
+
+## Code: write at student level
+
+This is an intro unit. Marking expects code a first-semester student could have written, so **do not "improve" it into idiomatic modern C++**:
+
+- Plain `for`/`while` loops, C-style arrays, hand-rolled comparisons. **No `<algorithm>`, no `std::vector`, no templates, no lambdas, no `auto`** unless an assignment brief asks for them.
+- Explicit `std::` prefixes. `P2/sorting_on_hardware.cpp` is the reference style; `P1/code.cpp` still has `using namespace std;` and is **legacy — do not copy it**.
+- Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
+
+Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.
+
+## Build and run
+
+Run from **inside the assignment directory**. Tasks pin Apple clang at `/usr/bin/clang++` — not the Homebrew LLVM that `which clang++` resolves to.
+
+```bash
+cd P2
+mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O0 -Wall -Wextra sorting_on_hardware.cpp -o bin/sorting_on_hardware && ./bin/sorting_on_hardware
+```
+
+Sanitizer build (same layout, `-asan` suffix):
+
+```bash
+mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O1 -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer sorting_on_hardware.cpp -o bin/sorting_on_hardware-asan && ASAN_OPTIONS=detect_leaks=0 ./bin/sorting_on_hardware-asan
+```
+
+Verification = compile clean under `-Wall -Wextra`, then actually run the binary. `P2` embeds its own test harness in `main()`; there is no separate test runner.
+
+## Reports: Markdown → PDF via pandoc + typst
+
+**Must be run from the workspace root.** `.pandoc/pdf.yaml` sets `include-in-header: .pandoc/style.typ`, which pandoc resolves against the working directory, not against the defaults file.
+
+```bash
+pandoc 'P2/report.md' --defaults=.pandoc/pdf.yaml -o 'P2/report.pdf'
+```
+
+- Engine is `typst` (not LaTeX). Requires `brew install pandoc typst`.
+- Styling lives in `.pandoc/style.typ`. Code blocks are forced `breakable: true` because typst silently **clips** an unbreakable block taller than a page — do not remove that.
+- `toc: false` and `columns: 200` in `.pandoc/pdf.yaml` are deliberate (the latter stops pandoc emitting fixed percentage table widths).
+
+## Report content rules
+
+- **Never fabricate or hand-tune program output.** The `## Evidence of Testing` block in `P2/report.md` is verbatim stdout. If the code changes, rebuild, re-run, and paste the real output.
+- `P2/report.md` ends with a `## Word Count` line. Recount and update it whenever the prose changes.
+- Reports are word-limited; prefer tightening existing prose over adding sections.
+
+## Git
+
+`.gitignore` covers `bin/`, `*.dSYM/`, and `*.pdf`. Build outputs and generated PDFs are **artifacts — do not commit them, and never `git add -f` a PDF or a binary**. `P0/FIT1008 P0.pdf` is the sole tracked PDF (committed before the rule existed); leave it alone.
+
+Commits use conventional commits scoped by assignment, e.g. `feat(P2): implement sorting algorithms with performance analysis`.
