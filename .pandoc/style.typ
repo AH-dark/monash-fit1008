@@ -1,10 +1,11 @@
 // Typst styling injected into pandoc's default template via --include-in-header.
 // Applies to every Markdown file exported by the "Markdown: export PDF" task.
 
-// Block code: tinted panel with a left accent bar, kept on a single page.
+// Block code: tinted panel with a left accent bar. Breakable, because an
+// unbreakable block taller than the page gets silently clipped by typst.
 #show raw.where(block: true): it => block(
   width: 100%,
-  breakable: false,
+  breakable: true,
   above: 1.1em,
   below: 1.1em,
   fill: rgb("#f6f8fa"),
