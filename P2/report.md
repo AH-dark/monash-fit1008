@@ -85,24 +85,6 @@ Chosen plan: nothing to do
 Estimated cost: 0
 Result: PASS
 
-[TEST] 200 random posts, writing is expensive
-n = 200, write = 20, read = 1, store = 1
-Chosen plan: Selection Sort
-Estimated cost: 28104
-Result: PASS
-
-[TEST] 200 random posts, reading is expensive
-n = 200, write = 1, read = 20, store = 1
-Chosen plan: Insertion Sort
-Estimated cost: 222314
-Result: PASS
-
-[TEST] 200 random posts, everything costs the same
-n = 200, write = 5, read = 5, store = 5
-Chosen plan: Insertion Sort
-Estimated cost: 104095
-Result: PASS
-
 All tests completed.
 ```
 

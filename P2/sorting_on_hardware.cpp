@@ -1,11 +1,11 @@
-#include <climits>
-#include <cstdlib>
 #include <iostream>
 #include <string>
 
+using namespace std;
+
 struct Post {
-  std::string username;
-  std::string type; // will be either "photo" or "video"
+  string username;
+  string type; // will be either "photo" or "video"
   int likes;
   int comments;
   int length_in_seconds; // only applies if it is a video
@@ -19,7 +19,7 @@ int writes = 0;
 int stores = 0;
 
 // The algorithm we picked last time, so the tests can print it.
-std::string chosen_plan = "";
+string chosen_plan = "";
 
 // True when a should be placed before b.
 bool comes_before(const Post &a, const Post &b) {
@@ -215,8 +215,8 @@ int sort_posts(Post posts[], int n, int mem_write_cost, int mem_read_cost, int m
       1.0 * reads * mem_read_cost + 1.0 * writes * mem_write_cost + 1.0 * stores * mem_store_cost;
 
   // The function has to return an int, so a very big bill is capped.
-  if (total > INT_MAX) {
-    return INT_MAX;
+  if (total > 2147483647) {
+    return 2147483647;
   }
   return (int)total;
 }
@@ -234,41 +234,40 @@ bool posts_are_sorted(const Post posts[], int n) {
 
 void print_order(const Post posts[], int n) {
   for (int i = 0; i < n; i++) {
-    std::cout << posts[i].username << "(" << posts[i].likes << ", t=" << posts[i].posted_timestamp
-              << ")";
+    cout << posts[i].username << "(" << posts[i].likes << ", t=" << posts[i].posted_timestamp
+         << ")";
     if (i < n - 1) {
-      std::cout << " -> ";
+      cout << " -> ";
     }
   }
-  std::cout << "\n";
+  cout << "\n";
 }
 
-void run_test(std::string name, Post posts[], int n, int write_cost, int read_cost,
-              int store_cost) {
-  std::cout << "\n[TEST] " << name << "\n";
-  std::cout << "n = " << n << ", write = " << write_cost << ", read = " << read_cost
-            << ", store = " << store_cost << "\n";
+void run_test(string name, Post posts[], int n, int write_cost, int read_cost, int store_cost) {
+  cout << "\n[TEST] " << name << "\n";
+  cout << "n = " << n << ", write = " << write_cost << ", read = " << read_cost
+       << ", store = " << store_cost << "\n";
 
   bool small = (n <= 10); // big arrays are too long to print
 
   if (small) {
-    std::cout << "Before: ";
+    cout << "Before: ";
     print_order(posts, n);
   }
 
   int cost = sort_posts(posts, n, write_cost, read_cost, store_cost);
 
   if (small) {
-    std::cout << "After : ";
+    cout << "After : ";
     print_order(posts, n);
   }
 
-  std::cout << "Chosen plan: " << chosen_plan << "\n";
-  std::cout << "Estimated cost: " << cost << "\n";
+  cout << "Chosen plan: " << chosen_plan << "\n";
+  cout << "Estimated cost: " << cost << "\n";
   if (posts_are_sorted(posts, n)) {
-    std::cout << "Result: PASS\n";
+    cout << "Result: PASS\n";
   } else {
-    std::cout << "Result: FAIL\n";
+    cout << "Result: FAIL\n";
   }
 }
 
@@ -331,30 +330,6 @@ int main() {
   run_test("Every post is the same", all_same, 3, 5, 5, 5);
   run_test("Only one post", one_post, 1, 5, 5, 5);
 
-  // A bigger test: the same 200 random posts on three different machines.
-  int write_costs[3] = {20, 1, 5};
-  int read_costs[3] = {1, 20, 5};
-  int store_costs[3] = {1, 1, 5};
-  std::string machine_names[3] = {"200 random posts, writing is expensive",
-                                  "200 random posts, reading is expensive",
-                                  "200 random posts, everything costs the same"};
-
-  for (int m = 0; m < 3; m++) {
-    Post big[200];
-    srand(1); // same random posts on every machine
-
-    for (int i = 0; i < 200; i++) {
-      big[i].username = "U" + std::to_string(i);
-      big[i].type = "photo";
-      big[i].likes = rand() % 40; // small range, so lots of tied likes
-      big[i].comments = rand() % 100;
-      big[i].length_in_seconds = 0;
-      big[i].posted_timestamp = rand() % 10000;
-    }
-
-    run_test(machine_names[m], big, 200, write_costs[m], read_costs[m], store_costs[m]);
-  }
-
-  std::cout << "\nAll tests completed.\n";
+  cout << "\nAll tests completed.\n";
   return 0;
 }

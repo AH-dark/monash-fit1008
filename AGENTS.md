@@ -16,7 +16,8 @@ Monash **FIT1008** coursework. One directory per assignment (`P0/`, `P1/`, `P2/`
 This is an intro unit. Marking expects code a first-semester student could have written, so **do not "improve" it into idiomatic modern C++**:
 
 - Plain `for`/`while` loops, C-style arrays, hand-rolled comparisons. **No `<algorithm>`, no `std::vector`, no templates, no lambdas, no `auto`** unless an assignment brief asks for them.
-- Explicit `std::` prefixes. `P2/sorting_on_hardware.cpp` is the reference style; `P1/code.cpp` still has `using namespace std;` and is **legacy — do not copy it**.
+- Use explicit `std::` prefixes by default. `P1/code.cpp` uses `using namespace std;` and is **legacy — do not copy it** for other assignments.
+- **P2 and P3 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2 and P3.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.

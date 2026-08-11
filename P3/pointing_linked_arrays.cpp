@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 
+using namespace std;
+
 struct Node {
   int values[100];
   Node *next;
@@ -77,48 +79,48 @@ struct PointingLinkedArrays {
 
 int main() {
   PointingLinkedArrays list;
-  std::string menu = "1. Append a new item\n2. Get value of an index\n3. Set value of an "
-                     "index\n4. See the current size\n5. See the menu again\n6. Quit";
+  string menu = "1. Append a new item\n2. Get value of an index\n3. Set value of an "
+                "index\n4. See the current size\n5. See the menu again\n6. Quit";
   int command = 5;
 
   while (command != 6) {
     switch (command) {
     case 1: {
-      std::cout << "Enter the value to append:" << std::endl;
+      cout << "Enter the value to append:" << endl;
       int new_val;
-      std::cin >> new_val;
+      cin >> new_val;
       list.append(new_val);
       break;
     }
     case 2: {
-      std::cout << "Enter the index:" << std::endl;
+      cout << "Enter the index:" << endl;
       int index;
-      std::cin >> index;
-      std::cout << "Value at index " << index << ": " << list.get_index(index) << std::endl;
+      cin >> index;
+      cout << "Value at index " << index << ": " << list.get_index(index) << endl;
       break;
     }
     case 3: {
-      std::cout << "Enter the index:" << std::endl;
+      cout << "Enter the index:" << endl;
       int index;
-      std::cin >> index;
-      std::cout << "Enter the new value:" << std::endl;
+      cin >> index;
+      cout << "Enter the new value:" << endl;
       int new_value;
-      std::cin >> new_value;
+      cin >> new_value;
       list.set_index(index, new_value);
       break;
     }
     case 4:
-      std::cout << "Current size: " << list.get_size() << std::endl;
+      cout << "Current size: " << list.get_size() << endl;
       break;
     case 5:
-      std::cout << menu << std::endl;
+      cout << menu << endl;
       break;
     default:
       break;
     }
 
-    std::cout << "Enter command (1-6):" << std::endl;
-    std::cin >> command;
+    cout << "Enter command (1-6):" << endl;
+    cin >> command;
   }
 
   return 0;
