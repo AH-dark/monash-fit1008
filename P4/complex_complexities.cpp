@@ -1,5 +1,3 @@
-#include <ctime>
-#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -192,26 +190,19 @@ long long predicted_operations(int l, int c, int s) {
   return ll * (ll - 1) / 2 + ll * cc + ll * ss + 2 * cc * ss + 2 * (cc + ss) * probes;
 }
 
-/// Runs engagement_score once on inputs of the given size and reports the time.
-void time_one_size(int n) {
+/// Runs engagement_score once on inputs of the given size. There is no timer in
+/// here: the shell's time command measures the whole run, which is why the
+/// program does one size per run.
+void run_one_size(int n) {
   string *likes = new string[n];
   string *comments = new string[n];
   string *shares = new string[n];
   build_input(likes, n, comments, n, shares, n);
 
-  clock_t start = clock();
   int score = engagement_score(likes, n, comments, n, shares, n);
-  clock_t finish = clock();
 
-  double milliseconds = 1000.0 * (finish - start) / CLOCKS_PER_SEC;
-  long long operations = predicted_operations(n, n, n);
-
-  // Time per predicted operation. If the analysis is right this stays flat.
-  double nanoseconds_each = milliseconds * 1000000.0 / operations;
-
-  cout << setw(7) << n << setw(16) << operations << setw(14) << fixed << setprecision(3)
-       << milliseconds << setw(12) << setprecision(2) << nanoseconds_each << setw(10) << score
-       << endl;
+  cout << "n = " << n << ", predicted operations = " << predicted_operations(n, n, n)
+       << ", engagement score = " << score << endl;
 
   delete[] likes;
   delete[] comments;
@@ -229,15 +220,12 @@ int main() {
   int score = engagement_score(likes, l, comments, c, shares, s);
   cout << "Engagement score for this post is " << score << endl;
 
-  // Five input sizes, each one double the previous, with l = c = s = n.
-  int sizes[5] = {1000, 2000, 4000, 8000, 16000};
-
-  cout << endl;
-  cout << setw(7) << "n" << setw(16) << "operations" << setw(14) << "time (ms)" << setw(12)
-       << "ns per op" << setw(10) << "score" << endl;
-  for (int i = 0; i < 5; i++) {
-    time_one_size(sizes[i]);
-  }
+  // The size is read in, so the same program can be timed on 1000, 2000, 4000,
+  // 8000 and 16000, each run using l = c = s = n.
+  int n;
+  cout << "Enter the input size:" << endl;
+  cin >> n;
+  run_one_size(n);
 
   return 0;
 }

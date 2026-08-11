@@ -17,7 +17,7 @@ This is an intro unit. Marking expects code a first-semester student could have 
 
 - Plain `for`/`while` loops, C-style arrays, hand-rolled comparisons. **No `<algorithm>`, no `std::vector`, no templates, no lambdas, no `auto`** unless an assignment brief asks for them.
 - Use explicit `std::` prefixes by default. `P1/code.cpp` uses `using namespace std;` and is **legacy — do not copy it** for other assignments.
-- **P2, P3 and P4 exception:** these assignments use `using namespace std;` instead of explicit `std::` prefixes, matching the code the unit hands out. P2 and P3 may include only `<iostream>` and `<string>`; P4 reproduces its provided scaffold verbatim and adds `<ctime>` and `<iomanip>` only for the measuring harness below it. This exception applies only to P2, P3 and P4.
+- **P2, P3 and P4 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2, P3 and P4.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.
@@ -38,6 +38,15 @@ mkdir -p bin && /usr/bin/clang++ -std=c++17 -g -O1 -Wall -Wextra -fsanitize=addr
 ```
 
 Verification = compile clean under `-Wall -Wextra`, then actually run the binary. `P2` embeds its own test harness in `main()`; there is no separate test runner.
+
+`P4` reads one input size from stdin per run and deliberately has **no timer of its own** (`<ctime>` is not allowed). Timings come from the shell, and the report quotes the `total` column verbatim:
+
+```bash
+cd P4
+for n in 1000 2000 4000 8000 16000; do time ./bin/complex_complexities <<< $n; done
+```
+
+Its chart is regenerated from the workspace root with `uv run --with matplotlib python P4/plot_chart.py`, which rewrites `P4/chart.svg` from the measurements hard-coded at the top of that script.
 
 ## Reports: Markdown → PDF via pandoc + typst
 
