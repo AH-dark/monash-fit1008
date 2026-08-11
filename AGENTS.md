@@ -9,7 +9,7 @@ Monash **FIT1008** coursework. One directory per assignment (`P0/`, `P1/`, `P2/`
 | `<name>.cpp` | Single standalone C++17 file, compiled on its own (no linking across files) |
 | `report.md` | **Source of truth** for the report |
 | `report.pdf` | Generated artifact — regenerate, never hand-edit |
-| `screenshots/` | Only used by `P1` (compile/run evidence embedded in the report) |
+| `screenshots/` | Used by `P1`, `P3` and `P4` (compile/run evidence embedded in the report) |
 
 ## Code: write at student level
 
@@ -17,7 +17,7 @@ This is an intro unit. Marking expects code a first-semester student could have 
 
 - Plain `for`/`while` loops, C-style arrays, hand-rolled comparisons. **No `<algorithm>`, no `std::vector`, no templates, no lambdas, no `auto`** unless an assignment brief asks for them.
 - Use explicit `std::` prefixes by default. `P1/code.cpp` uses `using namespace std;` and is **legacy — do not copy it** for other assignments.
-- **P2 and P3 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2 and P3.
+- **P2, P3 and P4 exception:** these assignments use `using namespace std;` instead of explicit `std::` prefixes, matching the code the unit hands out. P2 and P3 may include only `<iostream>` and `<string>`; P4 reproduces its provided scaffold verbatim and adds `<ctime>` and `<iomanip>` only for the measuring harness below it. This exception applies only to P2, P3 and P4.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.
