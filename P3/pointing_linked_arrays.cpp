@@ -54,8 +54,15 @@ struct PointingLinkedArrays {
     size = size + 1;
   }
 
-  // Time complexity: O(n) in the worst case. It follows index / 100 links,
-  // which grows linearly with the number of stored items.
+  // Time complexity: O(1) in the best case, when index is below 100, because the
+  // value sits in the first node and the loop body never runs. O(n) in the worst
+  // case, since it follows index / 100 links, which grows linearly with the
+  // number of stored items.
+  // The index is never checked against size, so asking for an index that does
+  // not exist is undefined behaviour. An index needing a node past the last one
+  // leaves current as nullptr and the program crashes, a negative index reads
+  // before the start of the array, and an unused slot inside a node that already
+  // exists quietly returns whatever value happens to be in that cell.
   int get_index(int index) {
     Node *current = first;
 
@@ -66,6 +73,15 @@ struct PointingLinkedArrays {
     return current->values[index % 100];
   }
 
+  // Time complexity: O(1) in the best case, when index is below 100, because the
+  // value sits in the first node and the loop body never runs. O(n) in the worst
+  // case, since it follows index / 100 links, which grows linearly with the
+  // number of stored items.
+  // The index is never checked against size either, and writing is more damaging
+  // than reading. An index needing a node past the last one crashes on a nullptr,
+  // a negative index writes before the start of the array and corrupts memory the
+  // list does not own, and an unused slot inside an existing node is filled while
+  // size stays the same, so the list still reports the old number of items.
   void set_index(int index, int new_value) {
     Node *current = first;
 
