@@ -35,6 +35,11 @@ struct PointingLinkedArrays {
     return size;
   }
 
+  // Time complexity: O(1). It only compares the index against size.
+  bool index_exists(int index) {
+    return index >= 0 && index < size;
+  }
+
   // Time complexity: O(1). The last pointer goes directly to the final node,
   // and creating a new fixed-size node also takes constant time.
   void append(int value) {
@@ -57,13 +62,17 @@ struct PointingLinkedArrays {
   // Time complexity: O(1) in the best case, when index is below 100, because the
   // value sits in the first node and the loop body never runs. O(n) in the worst
   // case, since it follows index / 100 links, which grows linearly with the
-  // number of stored items.
-  // The index is never checked against size, so asking for an index that does
-  // not exist is undefined behaviour. An index needing a node past the last one
-  // leaves current as nullptr and the program crashes, a negative index reads
-  // before the start of the array, and an unused slot inside a node that already
-  // exists quietly returns whatever value happens to be in that cell.
+  // number of stored items. The bounds check is O(1) and does not change either.
+  // An index that does not exist is rejected before any link is followed, so the
+  // walk can never run off the end of the list. -1 is returned as an error
+  // marker, so a caller that needs to tell it apart from a stored -1 should ask
+  // index_exists first.
   int get_index(int index) {
+    if (!index_exists(index)) {
+      cout << "Error: index " << index << " does not exist." << endl;
+      return -1;
+    }
+
     Node *current = first;
 
     for (int i = 0; i < index / 100; i++) {
@@ -76,13 +85,16 @@ struct PointingLinkedArrays {
   // Time complexity: O(1) in the best case, when index is below 100, because the
   // value sits in the first node and the loop body never runs. O(n) in the worst
   // case, since it follows index / 100 links, which grows linearly with the
-  // number of stored items.
-  // The index is never checked against size either, and writing is more damaging
-  // than reading. An index needing a node past the last one crashes on a nullptr,
-  // a negative index writes before the start of the array and corrupts memory the
-  // list does not own, and an unused slot inside an existing node is filled while
-  // size stays the same, so the list still reports the old number of items.
+  // number of stored items. The bounds check is O(1) and does not change either.
+  // An index that does not exist is rejected before any link is followed, so the
+  // list can never write into memory it does not own and no stored value is left
+  // outside the range that size reports.
   void set_index(int index, int new_value) {
+    if (!index_exists(index)) {
+      cout << "Error: index " << index << " does not exist." << endl;
+      return;
+    }
+
     Node *current = first;
 
     for (int i = 0; i < index / 100; i++) {
@@ -112,7 +124,11 @@ int main() {
       cout << "Enter the index:" << endl;
       int index;
       cin >> index;
-      cout << "Value at index " << index << ": " << list.get_index(index) << endl;
+      if (list.index_exists(index)) {
+        cout << "Value at index " << index << ": " << list.get_index(index) << endl;
+      } else {
+        cout << "Error: index " << index << " does not exist." << endl;
+      }
       break;
     }
     case 3: {
