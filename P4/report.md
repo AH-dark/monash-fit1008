@@ -7,8 +7,8 @@
 | Function | Operations | Big-O |
 | --- | --- | --- |
 | `bubble_sort` on `likes` | Inner loop runs `l-1`, `l-2`, down to `1` times: `l(l-1)/2` comparisons, up to 3 assignments each. | `O(l^2)` |
-| `linear_search` | One comparison per element, all `n` when the name is absent. | `O(c)` on comments, `O(s)` on shares |
-| `binary_search` | The range halves each loop: at most `log2(l) + 1` iterations of 2 comparisons. | `O(log l)` |
+| `linear_search` | Worst: one comparison per element when the name is absent. Best: the name is first, one comparison. | Worst `O(c)` on comments, `O(s)` on shares; best `O(1)` |
+| `binary_search` | Worst: the range halves each loop, at most `log2(l) + 1` iterations of 2 comparisons. Best: the first midpoint matches, one comparison. | Worst `O(log l)`, best `O(1)` |
 | `user_score` | At most 7 boolean tests and 4 additions, any input. | `O(1)` |
 | `count_liked` | `l` iterations, each scanning every comment and share: `l(c + s)`. | `O(lc + ls)` |
 | `count_comment_no_like` | `c` iterations of a binary search plus a share scan: `c(2 log2(l) + s)`. | `O(c log l + cs)` |
@@ -16,13 +16,13 @@
 
 ### Function `engagement_score`
 
-Number of operations is the sum of its four calls:
+Operations are the sum of its four calls:
 
 `l(l-1)/2 + lc + ls + 2cs + 2(c + s)(log2(l) + 1)`
 
-The Big-O complexity is `O(l^2 + lc + ls + cs)`: `log2(l)` is smaller than `l`, so both logarithmic terms are covered by `lc` and `ls`. Sorting is the only quadratic term, and it is quadratic in `l` alone.
+The Big-O complexity is `O(l^2 + lc + ls + cs)`: `log2(l)` is smaller than `l`, so both logarithmic terms are covered by `lc` and `ls`. Sorting is the only quadratic term, and it is quadratic in `l` alone. Best cases cannot rescue it: `bubble_sort` has no early exit, so the total stays quadratic.
 
-Execution time was measured with `l = c = s = n` for `n` of 1000, 2000, 4000, 8000 and 16000. The program runs one size at a time under the shell's `time` command; results were 0.051, 0.186, 0.718, 2.857 and 11.463 seconds, so every doubling of `n` multiplied the time by about 4.
+Execution time was measured with `l = c = s = n`, one size per run, timed by the shell's `time`: 1000, 2000, 4000, 8000 and 16000 took 0.051, 0.186, 0.718, 2.857 and 11.463 seconds, so each doubling of `n` costs about 4x.
 
 ## Evidence of Measurement
 
@@ -40,10 +40,10 @@ Drawn by `P4/plot_chart.py` (matplotlib). The series use different units, so eac
 
 ## Conclusion
 
-The three lines sit on top of each other: measured time grows exactly as the operation count and `O(n^2)` predict. Dividing each time by its predicted operation count gives 11.2, 10.3, 10.0, 9.9 and 9.9 nanoseconds, so one operation costs constant time. The smallest runs sit above that line because `time` also counts start-up and `O(n)` array filling, invisible at 11 seconds but not at 51 ms. Five doubling points show quadratic growth, but all use `l = c = s`, so they cannot separate `l^2` from `cs`; that needs runs where one list is far longer.
+The three lines coincide: measured time grows exactly as the operation count and `O(n^2)` predict. Dividing each time by its predicted operation count gives 11.2, 10.3, 10.0, 9.9 and 9.9 nanoseconds, so one operation costs constant time. The smallest runs sit above that line because `time` also counts start-up and `O(n)` array filling, invisible at 11 seconds but not at 51 ms. All five runs use `l = c = s`, so they cannot separate `l^2` from `cs`; that needs one list far longer.
 
-Sorting `likes` is the wrong choice. Whichever array is sorted, cross-checking still costs `O(lc + ls + cs)`, because only lookups into the sorted array become logarithmic. The single Big-O difference is the sort itself: `l^2`, `c^2` or `s^2`. So the best array to sort is the smallest. Sorting `shares` doubles the `lc` scanning, but that is a constant, while `l^2` is a whole order of growth. This depends on real usage: likes are the cheapest action and shares the rarest, so `shares` is normally smallest and `likes` the worst pick. If a post were shared more than liked, that flips.
+Sorting `likes` is the wrong choice. Whichever array is sorted, cross-checking still costs `O(lc + ls + cs)`, because only lookups into the sorted array become logarithmic. The single Big-O difference is the sort itself: `l^2`, `c^2` or `s^2`. So the best array to sort is the smallest. Sorting `shares` doubles the `lc` scanning, a constant, while `l^2` is a whole order of growth. In practice likes are the cheapest action and shares the rarest, so `shares` is normally smallest and `likes` the worst pick; a post shared more than liked flips that.
 
 ## Word Count
 
-This document contains 498 words.
+This document contains 499 words.
