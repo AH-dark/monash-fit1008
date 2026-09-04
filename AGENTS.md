@@ -18,6 +18,7 @@ This is an intro unit. Marking expects code a first-semester student could have 
 - Plain `for`/`while` loops, C-style arrays, hand-rolled comparisons. **No `<algorithm>`, no `std::vector`, no templates, no lambdas, no `auto`** unless an assignment brief asks for them.
 - Use explicit `std::` prefixes by default. `P1/code.cpp` uses `using namespace std;` and is **legacy — do not copy it** for other assignments.
 - **P2, P3 and P4 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2, P3 and P4.
+- **P8 exception:** the supplied scaffold declares `using namespace std;` in both `structures.h` and `main.cpp`, and `structures.h` must not be modified, so `P8` follows the scaffold and uses unqualified `cout` / `string`.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.
