@@ -1,14 +1,16 @@
 #include <climits>
 #include <iostream>
 
+using namespace std;
+
 struct RangeAnswer {
   int min_value;
   int max_value;
 };
 
 // Enable debugging the RangeAnswer object.
-// This way, std::cerr << range_answer prints its minimum and maximum values.
-std::ostream &operator<<(std::ostream &outs, const RangeAnswer &range_answer) {
+// This way, cerr << range_answer prints its minimum and maximum values.
+ostream &operator<<(ostream &outs, const RangeAnswer &range_answer) {
   return outs << "[" << range_answer.min_value << ", " << range_answer.max_value << "]";
 }
 
@@ -198,84 +200,84 @@ int main() {
   int command = 0;
   BinarySearchTree bst;
   Node *context_node = nullptr;
-  std::string menu = "0. Show this menu\n1. Insert a value into bst\n2. Search for a node\n3. Call "
-                     "node_count\n4. Return stored_node_count\n5. Call value_range\n6. Return "
-                     "stored_value_range\n7. Call count_lt\n8. Call count_range\n9. Exit";
+  string menu = "0. Show this menu\n1. Insert a value into bst\n2. Search for a node\n3. Call "
+                "node_count\n4. Return stored_node_count\n5. Call value_range\n6. Return "
+                "stored_value_range\n7. Call count_lt\n8. Call count_range\n9. Exit";
   int value;
   while (command != 9) {
     try {
       switch (command) {
       case 0:
-        std::cout << menu << std::endl;
+        cout << menu << endl;
         break;
       case 1:
-        std::cout << "Enter value to insert: " << std::endl;
-        std::cin >> value;
+        cout << "Enter value to insert: " << endl;
+        cin >> value;
         bst.insert(value);
         break;
       case 2:
-        std::cout << "Enter value to search for: " << std::endl;
-        std::cin >> value;
+        cout << "Enter value to search for: " << endl;
+        cin >> value;
         context_node = bst.search(value);
         if (context_node) {
-          std::cout << "Found node with " << context_node->value << std::endl;
+          cout << "Found node with " << context_node->value << endl;
         } else {
-          std::cout << "Could not find node with value " << value << std::endl;
+          cout << "Could not find node with value " << value << endl;
         }
         break;
       case 3:
         if (context_node) {
-          std::cout << "Node count called as " << context_node->node_count() << std::endl;
+          cout << "Node count called as " << context_node->node_count() << endl;
         } else {
           throw "ERROR: Context node is null";
         }
         break;
       case 4:
         if (context_node) {
-          std::cout << "Node count stored as " << context_node->stored_node_count << std::endl;
+          cout << "Node count stored as " << context_node->stored_node_count << endl;
         } else {
           throw "ERROR: Context node is null";
         }
         break;
       case 5:
         if (context_node) {
-          std::cout << "Value range called as " << context_node->value_range() << std::endl;
+          cout << "Value range called as " << context_node->value_range() << endl;
         } else {
           throw "ERROR: Context node is null";
         }
         break;
       case 6:
         if (context_node) {
-          std::cout << "Value range stored as " << context_node->stored_value_range << std::endl;
+          cout << "Value range stored as " << context_node->stored_value_range << endl;
         } else {
           throw "ERROR: Context node is null";
         }
         break;
       case 7:
-        std::cout << "Enter upper bound: " << std::endl;
-        std::cin >> value;
-        std::cout << "Amount less than " << value << " is " << bst.count_lt(value) << std::endl;
+        cout << "Enter upper bound: " << endl;
+        cin >> value;
+        cout << "Amount less than " << value << " is " << bst.count_lt(value) << endl;
         break;
       case 8: {
-        std::cout << "Enter lower bound: " << std::endl;
-        std::cin >> value;
+        cout << "Enter lower bound: " << endl;
+        cin >> value;
         int upper_bound;
-        std::cout << "Enter upper bound: " << std::endl;
-        std::cin >> upper_bound;
-        std::cout << "Number of nodes between " << value << " and " << upper_bound << " is "
-                  << bst.count_range(value, upper_bound) << std::endl;
+        cout << "Enter upper bound: " << endl;
+        cin >> upper_bound;
+        cout << "Number of nodes between " << value << " and " << upper_bound << " is "
+             << bst.count_range(value, upper_bound) << endl;
         break;
       }
       default:
         break;
       }
     } catch (const char *msg) {
-      std::cout << msg << std::endl;
+      cout << msg << endl;
     }
 
-    std::cout << "Enter command (0-9): " << std::endl;
-    if (!(std::cin >> command)) {
-      std::cout << "ERROR: Could read next command" << std::endl;
+    cout << "Enter command (0-9): " << endl;
+    if (!(cin >> command)) {
+      cout << "ERROR: Could read next command" << endl;
       return 1;
     }
   }
