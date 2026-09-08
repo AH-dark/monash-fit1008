@@ -146,8 +146,8 @@ struct FollowersDatabase {
 int ontrack_tests() {
   FollowersDatabase db;
 
-  string menu = "1. Add new follower for a user\n2. Remove a follower from a user\n3. Print "
-                "followers of a user\n4. Show menu\n5. Exit";
+  string menu = "1. Add new follower for a user\n2. Remove a follower from a user\n3. Print all "
+                "followers of a user\n4. See the menu\n5. Quit";
 
   cout << menu << endl;
   int command = 0;
