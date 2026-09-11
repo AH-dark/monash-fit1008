@@ -9,7 +9,7 @@ Monash **FIT1008** coursework. One directory per assignment (`P0/`, `P1/`, `P2/`
 | `<name>.cpp` | Single standalone C++17 file, compiled on its own (no linking across files) |
 | `report.md` | **Source of truth** for the report |
 | `report.pdf` | Generated artifact — regenerate, never hand-edit |
-| `screenshots/` | Used by `P1`, `P3` and `P4` (compile/run evidence embedded in the report) |
+| `screenshots/` | Used by `P1`, `P3`, `P4`, `C2` and `D2` (compile/run evidence embedded in the report) |
 
 ## Code: write at student level
 
@@ -19,6 +19,7 @@ This is an intro unit. Marking expects code a first-semester student could have 
 - Use explicit `std::` prefixes by default. `P1/code.cpp` uses `using namespace std;` and is **legacy — do not copy it** for other assignments.
 - **P2, P3 and P4 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2, P3 and P4.
 - **P8 exception:** the supplied scaffold declares `using namespace std;` in both `structures.h` and `main.cpp`, and `structures.h` must not be modified, so `P8` follows the scaffold and uses unqualified `cout` / `string`.
+- **D2 exception:** the brief requires the submission to be based on its scaffold, and that scaffold declares `using namespace std;` and includes `<vector>`. So `D2` uses unqualified `cout` / `string`, and keeps the scaffold's `vector<User *>` in `main()`. The `main()` menu is the TA's test harness and must keep working — restructuring it (for example into a `switch`) is fine, dropping a command is not.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.

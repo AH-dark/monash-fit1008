@@ -212,8 +212,8 @@ int main() {
   // User it allocates, and is responsible for deleting them again.
   vector<User *> users;
 
-  string menu = "1. Add a contact\n2. Retrieve a contact\n3. Remove a contact\n4. Search for a "
-                "prefix\n5. Count the contacts\n6. Show this menu\n7. Exit";
+  string menu = "1. Add a contact\n2. Retrieve a contact\n3. Remove a contact\n4. Search by "
+                "prefix\n5. Show the number of contacts\n6. Show this menu\n7. Quit";
   int command = 6;
   while (command != 7) {
     switch (command) {
