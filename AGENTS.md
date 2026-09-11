@@ -9,7 +9,7 @@ Monash **FIT1008** coursework. One directory per assignment (`P0/`, `P1/`, `P2/`
 | `<name>.cpp` | Single standalone C++17 file, compiled on its own (no linking across files) |
 | `report.md` | **Source of truth** for the report |
 | `report.pdf` | Generated artifact — regenerate, never hand-edit |
-| `screenshots/` | Used by `P1`, `P3`, `P4`, `C2` and `D2` (compile/run evidence embedded in the report) |
+| `screenshots/` | Used by `P1`, `P3`, `P4`, `C2`, `D2` and `HD1` (compile/run evidence embedded in the report) |
 
 ## Code: write at student level
 
@@ -20,6 +20,7 @@ This is an intro unit. Marking expects code a first-semester student could have 
 - **P2, P3 and P4 exception:** these assignments may include only `<iostream>` and `<string>`, and must use `using namespace std;` instead of explicit `std::` prefixes. This exception applies only to P2, P3 and P4.
 - **P8 exception:** the supplied scaffold declares `using namespace std;` in both `structures.h` and `main.cpp`, and `structures.h` must not be modified, so `P8` follows the scaffold and uses unqualified `cout` / `string`.
 - **D2 exception:** the brief requires the submission to be based on its scaffold, and that scaffold declares `using namespace std;` and includes `<vector>`. So `D2` uses unqualified `cout` / `string`, and keeps the scaffold's `vector<User *>` in `main()`. The `main()` menu is the TA's test harness and must keep working — restructuring it (for example into a `switch`) is fine, dropping a command is not.
+- **HD1 exception:** the brief requires the submission to be based on its scaffold, and that scaffold declares `using namespace std;` and includes only `<iostream>`. So `HD1` uses unqualified `cout`. It additionally includes `<stack>` and `<vector>`, and deliberately standardises on them rather than hand-rolling: `P5` already assesses hand-rolling a stack, so what HD1 is marked on is the monotonic pop discipline, not re-implementing containers. The monotonic stack is a `stack<int>` — name the variable something other than `stack`, since under `using namespace std;` that collides with `std::stack`. Input and output data are `vector<int>`, so `solve` takes `const vector<int> &` and returns `vector<int>` instead of the scaffold's `int[]` / `int*`, and there is no `new`/`delete` anywhere. The scaffold's `ontrack_test` body is merged directly into `main()` for submission, so the program reads `n`, the gates and the keycards from stdin with no argument dispatch.
 - Assignments impose artificial constraints (e.g. `P2` caps named variables and routes every array access through `read_post`/`write_post` to count operations). Preserve those structures even when they look redundant.
 
 Formatting is enforced by `.clang-format` (LLVM base, 2-space indent, 100 columns) and `.editorconfig`.
