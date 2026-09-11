@@ -20,4 +20,5 @@ Thumbs.db
 # Office temporary files
 ~$*
 
-*.pdf
+report.pdf
+cheatsheet.pdf
