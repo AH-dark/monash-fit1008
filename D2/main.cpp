@@ -213,7 +213,7 @@ int main() {
   vector<User *> users;
 
   string menu = "1. Add a contact\n2. Retrieve a contact\n3. Remove a contact\n4. Search by "
-                "prefix\n5. Show the number of contacts\n6. Show this menu\n7. Quit";
+                "prefix\n5. Show the number of contacts\n6. See the menu again\n7. Quit";
   int command = 6;
   while (command != 7) {
     switch (command) {
