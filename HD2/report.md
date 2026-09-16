@@ -58,12 +58,12 @@ the bad case, because the keys have no influence over the priorities.
 
 ![Compiling, then a session replayed under the address and undefined-behaviour sanitisers](HD2/screenshots/compile.png){width=100%}
 
-![The worked example typed in. Every reported parent matches the final diagram, and removing the root re-roots the tree at 5](HD2/screenshots/run-worked-example.png){width=100%}
+![The worked example typed in. Every reported link matches the final diagram, and removing the root re-roots the tree at 5](HD2/screenshots/run-worked-example.png){width=100%}
 
-![Seven keys inserted in ascending order. The reported parents describe a tree of height 2 rather than the chain a plain BST would build](HD2/screenshots/run-ascending.png){width=82%}
+![Seven keys inserted in ascending order. The reported links describe a tree of height 2 rather than the chain a plain BST would build](HD2/screenshots/run-ascending.png){width=82%}
 
 ![Removing a leaf, a node with one child, the root with two children, and a key that was never there; then updating an existing key and a missing one](HD2/screenshots/run-removal.png){width=82%}
 
 ## Word Count
 
-This document contains 516 words.
+This document contains 611 words.

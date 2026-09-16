@@ -232,10 +232,13 @@ int main() {
       cin >> key;
       context_node = bst.search(key);
       if (context_node) {
-        cout << "Found node (" << context_node->key << ", " << context_node->value
-             << ") with priority " << context_node->priority << endl;
-        cout << "Parent: " << (context_node->parent ? to_string(context_node->parent->key) : "None")
-             << endl;
+        cout << "Found node (" << context_node->key << ", " << context_node->value << ", "
+             << context_node->priority << ")" << endl;
+        cout << "Parent: "
+             << (context_node->parent ? to_string(context_node->parent->key) : "nullptr")
+             << " Left: " << (context_node->left ? to_string(context_node->left->key) : "nullptr")
+             << " Right: "
+             << (context_node->right ? to_string(context_node->right->key) : "nullptr") << endl;
       } else
         cout << "Could not find node with key: " << key << endl;
     } else if (command == 4) {
