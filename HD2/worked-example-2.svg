@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="506" viewBox="0 0 686 506" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="686" height="506" fill="#ffffff" />
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" /></marker></defs>
+<text x="18" y="125.0" font-size="12.5" font-weight="600" fill="#0f172a">insert (4, "e"), p = 11</text>
+<line x1="226" y1="98" x2="184" y2="144" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="226" y1="98" x2="268" y2="144" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="268" y1="144" x2="310" y2="190" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="352" y1="52" x2="226" y2="98" stroke="#94a3b8" stroke-width="1.6" />
+<circle cx="184" cy="144" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="184" y="143" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="184" y="155" text-anchor="middle" font-size="9.5" fill="#475569">p4</text>
+<circle cx="226" cy="98" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="226" y="97" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<text x="226" y="109" text-anchor="middle" font-size="9.5" fill="#475569">p8</text>
+<circle cx="268" cy="144" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="268" y="143" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<text x="268" y="155" text-anchor="middle" font-size="9.5" fill="#475569">p6</text>
+<circle cx="310" cy="190" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.4" />
+<text x="310" y="189" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">4</text>
+<text x="310" y="201" text-anchor="middle" font-size="9.5" fill="#475569">p11</text>
+<circle cx="352" cy="52" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="352" y="51" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">5</text>
+<text x="352" y="63" text-anchor="middle" font-size="9.5" fill="#475569">p9</text>
+<text x="268.0" y="237" text-anchor="middle" font-size="11.5" fill="#475569">placed as a leaf</text>
+<line x1="398" y1="121.0" x2="420" y2="121.0" stroke="#475569" stroke-width="1.6" marker-end="url(#head)" />
+<line x1="508" y1="98" x2="466" y2="144" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="508" y1="98" x2="592" y2="144" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="592" y1="144" x2="550" y2="190" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="634" y1="52" x2="508" y2="98" stroke="#94a3b8" stroke-width="1.6" />
+<circle cx="466" cy="144" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="466" y="143" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="466" y="155" text-anchor="middle" font-size="9.5" fill="#475569">p4</text>
+<circle cx="508" cy="98" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="508" y="97" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<text x="508" y="109" text-anchor="middle" font-size="9.5" fill="#475569">p8</text>
+<circle cx="550" cy="190" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="550" y="189" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<text x="550" y="201" text-anchor="middle" font-size="9.5" fill="#475569">p6</text>
+<circle cx="592" cy="144" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.4" />
+<text x="592" y="143" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">4</text>
+<text x="592" y="155" text-anchor="middle" font-size="9.5" fill="#475569">p11</text>
+<circle cx="634" cy="52" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="634" y="51" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">5</text>
+<text x="634" y="63" text-anchor="middle" font-size="9.5" fill="#475569">p9</text>
+<text x="550.0" y="237" text-anchor="middle" font-size="11.5" fill="#475569">rotate left at 3</text>
+<text x="18" y="367.0" font-size="12.5" font-weight="600" fill="#0f172a">(continued)</text>
+<line x1="226" y1="386" x2="184" y2="432" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="226" y1="386" x2="268" y2="432" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="310" y1="340" x2="226" y2="386" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="352" y1="294" x2="310" y2="340" stroke="#94a3b8" stroke-width="1.6" />
+<circle cx="184" cy="432" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="184" y="431" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="184" y="443" text-anchor="middle" font-size="9.5" fill="#475569">p4</text>
+<circle cx="226" cy="386" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="226" y="385" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<text x="226" y="397" text-anchor="middle" font-size="9.5" fill="#475569">p8</text>
+<circle cx="268" cy="432" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="268" y="431" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<text x="268" y="443" text-anchor="middle" font-size="9.5" fill="#475569">p6</text>
+<circle cx="310" cy="340" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.4" />
+<text x="310" y="339" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">4</text>
+<text x="310" y="351" text-anchor="middle" font-size="9.5" fill="#475569">p11</text>
+<circle cx="352" cy="294" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="352" y="293" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">5</text>
+<text x="352" y="305" text-anchor="middle" font-size="9.5" fill="#475569">p9</text>
+<text x="268.0" y="479" text-anchor="middle" font-size="11.5" fill="#475569">rotate left at 2</text>
+<line x1="398" y1="363.0" x2="420" y2="363.0" stroke="#475569" stroke-width="1.6" marker-end="url(#head)" />
+<line x1="508" y1="386" x2="466" y2="432" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="508" y1="386" x2="550" y2="432" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="592" y1="340" x2="508" y2="386" stroke="#94a3b8" stroke-width="1.6" />
+<line x1="592" y1="340" x2="634" y2="386" stroke="#94a3b8" stroke-width="1.6" />
+<circle cx="466" cy="432" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="466" y="431" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="466" y="443" text-anchor="middle" font-size="9.5" fill="#475569">p4</text>
+<circle cx="508" cy="386" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="508" y="385" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<text x="508" y="397" text-anchor="middle" font-size="9.5" fill="#475569">p8</text>
+<circle cx="550" cy="432" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="550" y="431" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<text x="550" y="443" text-anchor="middle" font-size="9.5" fill="#475569">p6</text>
+<circle cx="592" cy="340" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.4" />
+<text x="592" y="339" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">4</text>
+<text x="592" y="351" text-anchor="middle" font-size="9.5" fill="#475569">p11</text>
+<circle cx="634" cy="386" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+<text x="634" y="385" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">5</text>
+<text x="634" y="397" text-anchor="middle" font-size="9.5" fill="#475569">p9</text>
+<text x="550.0" y="479" text-anchor="middle" font-size="11.5" fill="#475569">rotate right at 5: final tree</text>
+</svg>
