@@ -19,6 +19,11 @@ struct Node {
   Node *left = nullptr;
   Node *right = nullptr;
 
+  Node(int value) : value(value) {
+    stored_value_range = {value, value};
+    stored_node_count = 1;
+  }
+
   bool has_left() {
     return left != nullptr;
   }
@@ -98,8 +103,7 @@ struct BinarySearchTree {
 
   bool insert(int value) {
     if (root == nullptr) {
-      root = new Node;
-      initialise_node(root, value);
+      root = new Node(value);
       return true;
     }
 
@@ -107,6 +111,7 @@ struct BinarySearchTree {
     if (!inserted) {
       throw "Value already present in BST";
     }
+
     return true;
   }
 
@@ -118,18 +123,18 @@ struct BinarySearchTree {
     bool inserted;
     if (value > current_node->value) {
       if (current_node->right == nullptr) {
-        current_node->right = new Node;
-        initialise_node(current_node->right, value);
+        current_node->right = new Node(value);
         inserted = true;
       } else {
+        // recurse into the right subtree
         inserted = _insert_helper(current_node->right, value);
       }
     } else {
       if (current_node->left == nullptr) {
-        current_node->left = new Node;
-        initialise_node(current_node->left, value);
+        current_node->left = new Node(value);
         inserted = true;
       } else {
+        // recurse into the left subtree
         inserted = _insert_helper(current_node->left, value);
       }
     }
@@ -145,12 +150,6 @@ struct BinarySearchTree {
     }
 
     return inserted;
-  }
-
-  static void initialise_node(Node *node, int value) {
-    node->value = value;
-    node->stored_value_range = {value, value};
-    node->stored_node_count = 1;
   }
 
   int count_lt(int x) {
