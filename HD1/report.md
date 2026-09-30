@@ -7,7 +7,10 @@ bottom to the top, its values are always sorted. It exposes the same interface a
 normal stack — push, pop, top and empty — and only push behaves differently. Before
 a new value is placed on top, every value already on top that would break the
 ordering is popped and thrown away. A stack kept decreasing therefore discards
-everything less than or equal to the incoming value first.
+everything less than or equal to the incoming value first. Nothing about that needs
+library support, so the one in this submission is written by hand as a chain of
+nodes, with `push`, `pop`, `top_index` and `is_empty`, plus the shared discard step
+`pop_opened_by` that `push` itself calls to restore the ordering.
 
 Throwing data away sounds destructive, but the discarded entries are exactly the
 ones that can never matter again. If a new element is both later in the sequence and
@@ -26,39 +29,44 @@ applications include the largest rectangle in a histogram, the stock span proble
 daily temperatures, and trapping rain water.
 
 This assignment is another instance. Sweeping the corridor from top to bottom, the
-stack holds indices of gates whose clearance is strictly decreasing from the bottom
-of the stack to the top, so the top is always the weakest gate that could still stop
+stack holds gates whose clearance is strictly decreasing from the bottom of the
+stack to the top, so the top is always the weakest gate that could still stop
 somebody climbing from further down. Each room contributes two events. Its keycard
 retires every stacked gate that the card opens, because a climber arriving from
-below now carries that card. The gate above the room then hides any earlier gate no
-stronger than itself, because that climber must pass it first. Both events remove
-entries from the top, so a single threshold — the larger of the room's card and its
-gate — handles both. Whatever survives on top is the nearest remaining blocker, and
-the number of gates the room can open is the distance to it.
+below now carries that card, which is one direct call to `pop_opened_by`. The gate
+above the room is then pushed, and `push` hides any earlier gate no stronger than
+itself, because that climber must pass the new gate first. Both events discard from
+the top, which is why the same routine serves both. Whatever survives on top is the
+nearest remaining blocker, and the number of gates the room can open is the distance
+to it.
 
 ## Why?
 
-It is a stack because every element the structure discards is one of the most
-recently added, and every element it reports is the most recently added survivor.
-Both happen at the same end. Scanning the corridor in one direction, a keycard opens
-the weak gates nearest above it before reaching any stronger gate further up, so
-gates die in reverse order of arrival. Last in, first out is not a convenience here;
-it is the shape of the problem.
+It is a stack because every element it discards is one of the most recently added,
+and every element it reports is the most recently added survivor. Both happen at the
+same end. Scanning the corridor in one direction, a keycard opens the weak gates
+nearest above it first, so gates die in reverse order of arrival. Last in, first out
+is the shape of the problem, not a convenience.
 
-A monotonic queue keeps the same sorted invariant but uses a double-ended queue. New
-values are pushed at the back, popping from the back exactly as a monotonic stack
-does. The difference is that it also pops from the front, discarding elements that
-have fallen out of a sliding window, so the front holds that window's extremum. This
-is entirely possible and just as efficient: every element is added once and removed
-once, from one end or the other, so a sweep remains $O(n)$.
+A monotonic queue keeps the same sorted invariant on a double-ended queue. It pushes
+and pops at the back exactly as this stack does, but it also pops from the front to
+discard elements that have left a sliding window, so the front reports that window's
+extremum.
 
-It would not help here. Our query asks for the nearest surviving gate above the
-current room, which concerns the most recent candidate rather than the extremum of a
-fixed-width window. There is no window for a front pointer to expire, so the second
-end would never be used. Worse, genuine FIFO order would surrender the oldest
-candidate first — the gate furthest up the corridor — which is the opposite of the
-nearest blocker we need. The sliding-window variant is the right tool for a
-different question, not a better tool for this one.
+Being two-sided is what makes it the weaker structure here, and the cost is concrete
+rather than asymptotic. Every element must stay removable from both ends, so each
+node carries two links instead of one, or a circular buffer carries two indices plus
+wrap-around arithmetic. Every operation tests two boundaries where the stack tests
+one, and an element can now leave by either end rather than simply being popped off
+the top. Here that overhead buys nothing: with no window, the front is inspected once
+per room and never removes anything.
+
+The second end also points the wrong way. We want the nearest surviving gate above
+the current room — the most recent candidate, sitting at the back, the end the stack
+already uses. FIFO order would surrender the oldest candidate first, the gate
+furthest up the corridor, which is the opposite answer. A monotonic queue would still
+finish in $O(n)$, but it pays per element for a second end that is idle or wrong.
+Looking at one end is not a restriction the stack suffers; it is why it is cheaper.
 
 ## Complexity
 
@@ -96,4 +104,4 @@ runs $n$ times and pushes at most once per room, so the function is $O(n)$ overa
 
 ## Word Count
 
-This document contains 923 words.
+This document contains 1007 words.
