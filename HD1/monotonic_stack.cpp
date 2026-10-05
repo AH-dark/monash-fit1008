@@ -109,7 +109,7 @@ int *solve(int n, int gates[], int keycards[]) {
   return result;
 }
 
-int main() {
+int ontrack_test() {
   int n;
   int *gates;
   int *keycards;
@@ -132,6 +132,24 @@ int main() {
     return 1;
   }
 
+  int *result = solve(n, gates, keycards);
+  for (int i = 0; i < n; i++) {
+    cout << result[i] << " ";
+  }
+  cout << endl;
+  delete[] gates;
+  delete[] keycards;
+  delete[] result;
+  return 0;
+}
+
+int main(int argc, char **argv) {
+  if (argc != 1) {
+    return ontrack_test();
+  }
+  int n = 8;
+  int *gates = new int[]{5, 2, 3, 2, 2, 3, 1, 2};
+  int *keycards = new int[]{1, 4, 1, 1, 3, 2, 0, 2};
   int *result = solve(n, gates, keycards);
   for (int i = 0; i < n; i++) {
     cout << result[i] << " ";
