@@ -1,5 +1,23 @@
 # Problem Solving Playbook submission
 
+## Upload size limit
+
+**Upload `4K_Submission_20MB.zip`, not the original `4K_Submission.zip`.**
+The size-limited archive is 19,010,174 bytes (19.01 decimal MB), below the
+20,000,000-byte upload limit. It contains exactly the same two reports and C++
+files, plus compressed copies of both videos. Original videos remain unchanged.
+
+Compressed videos are in `4K_Submission/Problem1/explainer.mp4` and
+`4K_Submission/Problem2/explainer.mp4`. Encoding uses H.264 two-pass encoding,
+960 x 540 resolution, 15 fps, a 210 kbit/s video target, and 40 kbit/s mono AAC
+audio. Neither explanation was cut; durations are 257.149 s and 278.667 s.
+Both complete audio/video streams decode without errors, and frames inspected
+at 150 seconds retain readable slide text and the on-camera presenter.
+
+The archive's six files were checked against their source hashes, and ZIP CRC
+checks passed. This fixes the upload-size error only; the missing online judge
+screenshots described below are still outstanding.
+
 ## Package contents
 
 `4K_Submission.zip` contains two folders, each with `report.pdf`, `solution.cpp`,
