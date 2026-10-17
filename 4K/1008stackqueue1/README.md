@@ -1,26 +1,21 @@
 # Stack Queue 1
 
-`solution.cpp` counts ordered pairs of distinct sequences whose concatenation
-never has a negative balance and finishes at zero. `Idea` contributes +1;
-all other tokens contribute -1.
+`solution.cpp` is the reference implementation, using standard C++17 streams
+and `std::vector` rather than specialised input routines.
 
-## Implementation
+Treat `Idea` as +1 and every other moment as −1. For each question, record its
+final balance and minimum prefix balance:
 
-- Read input in 64 KiB blocks with `fread`, without constructing token strings.
-  Token recognition still requires an exact match with `Idea`.
-- Track each sequence's final balance and minimum prefix balance.
-- Count matching sequences as they arrive. Two balanced sequences contribute
-  both orders; a positive and negative match contributes only the valid order.
-- Bound the frequency arrays by `min(a, maximum sequence length)` and use `int`
-  frequencies. Keep the answer in `long long` to avoid 32-bit overflow.
+- **Balanced:** both are zero; any two distinct balanced questions can be paired.
+- **First only:** positive balance and minimum prefix zero.
+- **Second only:** negative balance equal to the minimum prefix.
 
-For B input bytes, n sequences, and K frequency buckets, time is O(B + n + K)
-with O(n + K) auxiliary space and a fixed-size input buffer.
-The original assumption that `a` bounds the required balance indices remains.
+Match first and second questions with opposite balances. If there are `c`
+balanced questions, the answer is `c * (c - 1) + sum(left[k] * right[k])`.
+Other questions cannot participate in a valid concatenation.
 
-## Build
-
-Run from this directory:
+For `M` moments and `K = min(a, maximum question length)`, time is
+O(M + n + K), with O(n + K) auxiliary space. The answer uses 64-bit arithmetic.
 
 ```sh
 mkdir -p bin
@@ -28,7 +23,5 @@ mkdir -p bin
 ./bin/solution < input.txt
 ```
 
-Verification covered an exhaustive corpus of all 255 binary sequences of
-length 0 through 7, seeded random cases, buffer boundaries, whitespace, EOF,
-exact token matching, and answers exceeding 32-bit range. Both the optimized
-binary and AddressSanitizer/UndefinedBehaviorSanitizer build passed 54 datasets.
+`magic.rs` is a separate speed-focused experiment. Someone used C to chase
+leaderboard times, so naturally I had to retaliate with Rust—strictly in jest.

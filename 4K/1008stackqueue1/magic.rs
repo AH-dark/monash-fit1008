@@ -50,32 +50,26 @@ impl<R: Read> FastInput<R> {
         let mut balance = 0i64;
         let mut min_prefix = 0i64;
         while remaining > 0 {
-            let batch = remaining.min((self.length - self.position).saturating_sub(1) / 7);
-            let negative = u64::from_le_bytes([
-                self.negative[0], self.negative[1], self.negative[2],
-                self.negative[3], self.negative[4], self.negative[5], 0, 0,
-            ]);
+            let batch = remaining.min((self.length - self.position) / 7);
             let mut position = self.position;
             let mut consumed = 0;
             while consumed < batch {
-                // SAFETY: the batch reserves seven bytes per token plus one
-                // lookahead byte. Each iteration advances by at most seven.
-                let word = u64::from_le(unsafe {
-                    self.buffer.as_ptr().add(position).cast::<u64>().read_unaligned()
-                });
-                if word & 0xffff_ffff == u64::from(u32::from_le_bytes(*b"Idea"))
-                    && (word >> 32) & 0xff <= u64::from(b' ')
-                {
+                // SAFETY: the batch reserves seven bytes per token. Each
+                // successful iteration advances by at most seven bytes.
+                let token = unsafe { self.buffer.get_unchecked(position..position + 7) };
+                if token[0] == b'I' {
+                    if &token[..4] != b"Idea" || token[4] > b' ' {
+                        break;
+                    }
                     position += 5;
                     balance += 1;
-                } else if word & 0xffff_ffff_ffff == negative
-                    && (word >> 48) & 0xff <= u64::from(b' ')
-                {
+                } else {
+                    if token[..6] != self.negative || token[6] > b' ' {
+                        break;
+                    }
                     position += 7;
                     balance -= 1;
                     min_prefix = min_prefix.min(balance);
-                } else {
-                    break;
                 }
                 consumed += 1;
             }
@@ -105,6 +99,8 @@ impl<R: Read> FastInput<R> {
             length += 1;
             byte = self.read_byte();
         }
+        // Cache a six-byte negative token for fixed-width comparisons.
+        // Other tokens and buffer crossings still use this general parser.
         if length == 6 {
             self.negative = token;
         }

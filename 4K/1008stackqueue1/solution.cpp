@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 
 int main() {
   std::ios::sync_with_stdio(false);
@@ -8,7 +9,7 @@ int main() {
   int n, a;
   std::cin >> n >> a;
 
-  int *len = new int[n];
+  std::vector<int> len(n);
   int maxLength = 0;
   for (int i = 0; i < n; i++) {
     std::cin >> len[i];
@@ -20,8 +21,8 @@ int main() {
   if (a > maxLength) {
     a = maxLength;
   }
-  long long *left = new long long[a + 1]();
-  long long *right = new long long[a + 1]();
+  std::vector<long long> left(a + 1, 0);
+  std::vector<long long> right(a + 1, 0);
 
   long long complete = 0;
   std::string moment;
@@ -66,8 +67,5 @@ int main() {
 
   std::cout << ans << '\n';
 
-  delete[] len;
-  delete[] left;
-  delete[] right;
   return 0;
 }
